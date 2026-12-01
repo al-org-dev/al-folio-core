@@ -43,9 +43,22 @@
           {% endif %}
           {% include video.liquid path=preview_video_path class="preview z-depth-1 rounded" controls=true %}
         {% elsif entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
+          <img
+            class="preview z-depth-1 rounded"
+            src="{{ entry.preview }}"
+            {% if entry.preview_width and entry.preview_height %}
+              width="{{ entry.preview_width }}"
+              height="{{ entry.preview_height }}"
+            {% endif %}
+          >
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+          {% assign preview_width = null %}
+          {% assign preview_height = null %}
+          {% if entry.preview_width and entry.preview_height %}
+            {% assign preview_width = entry.preview_width %}
+            {% assign preview_height = entry.preview_height %}
+          {% endif %}
           {%
             include figure.liquid
             loading="eager"
@@ -55,6 +68,8 @@
             zoomable=true
             avoid_scaling=true
             alt=entry.preview
+            width=preview_width
+            height=preview_height
           %}
         {% endif %}
       {% endif %}
