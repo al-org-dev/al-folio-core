@@ -27,9 +27,23 @@ layout: default
           {% endif %}
           {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
       30vw, 95vw"{% endcapture %}
+          {% assign profile_image_webp_path = null %}
+          {% if page.profile.image_webp %}
+            {% assign profile_image_webp_path = page.profile.image_webp | prepend: 'assets/img/' %}
+          {% endif %}
+          {% assign profile_image_width = null %}
+          {% assign profile_image_height = null %}
+          {% if page.profile.image_width and page.profile.image_height %}
+            {% assign profile_image_width = page.profile.image_width %}
+            {% assign profile_image_height = page.profile.image_height %}
+          {% endif %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
             cache_bust=true
+            fetchpriority=high
+            webp=profile_image_webp_path
+            width=profile_image_width
+            height=profile_image_height
           %}
         {% endif %}
         {% if page.profile.more_info %}

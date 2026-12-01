@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added optional intrinsic width and height forwarding for profile and publication preview images, allowing sites to reserve image space and reduce layout shifts without changing the existing behavior when dimensions are not configured. Profile layouts can use an optional WebP source with the original image as fallback, and the about page's eager profile image now supports a high fetch priority.
+
 ## 1.0.16 - 2026-10-10
 
 - Fixed `main.css?v=` not changing when a site edits its own `_sass/` partials (#43). The cache-bust digest looked for partials under `assets/_sass`, fell back to the theme's `_sass`, and stopped there, so a site's local overrides — which compile into the same `main.css` — were never read, and browsers kept serving the stale stylesheet after an edit. The digest now always combines the site's partials (honouring `sass.sass_dir`) with the theme's. Sites without local partials get exactly the digest they had before, so upgrading does not bust anyone's cache.

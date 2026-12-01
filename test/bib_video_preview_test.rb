@@ -40,8 +40,9 @@ class BibVideoPreviewTest < Minitest::Test
   # Trailing probes expose the paths the block computed for each branch.
   PROBED_PREVIEW_BLOCK = "#{PREVIEW_BLOCK}|video=={{ preview_video_path }}|image=={{ entry_path }}"
 
-  def render_preview(preview)
-    Liquid::Template.parse(PROBED_PREVIEW_BLOCK).render({ "entry" => { "preview" => preview } })
+  def render_preview(preview, dimensions = {})
+    entry = { "preview" => preview }.merge(dimensions)
+    Liquid::Template.parse(PROBED_PREVIEW_BLOCK).render({ "entry" => entry })
   end
 
   def probe(preview, name)
@@ -75,28 +76,25 @@ class BibVideoPreviewTest < Minitest::Test
   def test_remote_image_previews_still_render_as_a_bare_img_tag
     out = render_preview("https://example.com/paper.png")
 
-    assert_includes out, '<img class="preview z-depth-1 rounded" src="https://example.com/paper.png">'
+    assert_match(/<img\s+class="preview z-depth-1 rounded"\s+src="https:\/\/example\.com\/paper\.png"\s*>/m, out)
+    refute_includes out, "width="
+    refute_includes out, "height="
     refute_includes out, "[[include video.liquid]]"
   end
 
-  def test_image_branch_markup_is_unchanged
-    # The image path must stay byte-identical; only the routing around it is new.
-    assert_includes BIB, <<~LIQUID.chomp
-      {% elsif entry.preview contains '://' %}
-                <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
-              {% else %}
-                {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-                {%
-                  include figure.liquid
-                  loading="eager"
-                  path=entry_path
-                  sizes = "200px"
-                  class="preview z-depth-1 rounded"
-                  zoomable=true
-                  avoid_scaling=true
-                  alt=entry.preview
-                %}
-    LIQUID
+  def test_remote_image_previews_emit_dimensions_when_both_are_provided
+    out = render_preview("https://example.com/paper.png", "preview_width" => 1200, "preview_height" => 800)
+
+    assert_includes out, 'width="1200"'
+    assert_includes out, 'height="800"'
+  end
+
+  def test_image_branch_forwards_optional_dimensions
+    assert_includes BIB, "if entry.preview_width and entry.preview_height"
+    assert_includes BIB, 'width="{{ entry.preview_width }}"'
+    assert_includes BIB, 'height="{{ entry.preview_height }}"'
+    assert_includes BIB, "width=preview_width"
+    assert_includes BIB, "height=preview_height"
   end
 
   def test_preview_video_include_requests_playback_controls
