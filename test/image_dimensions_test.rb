@@ -18,6 +18,8 @@ class ImageDimensionsTest < Minitest::Test
     assert_includes ABOUT, "if page.profile.image_width and page.profile.image_height"
     assert_includes ABOUT, "assign profile_image_width = page.profile.image_width"
     assert_includes ABOUT, "height=profile_image_height"
+    assert_includes ABOUT, "loading=\"eager\""
+    assert_includes ABOUT, "fetchpriority=high"
   end
 
   def test_profiles_layout_forwards_profile_image_dimensions
@@ -34,11 +36,18 @@ class ImageDimensionsTest < Minitest::Test
     assert_includes output, 'height="600"'
   end
 
+  def test_figure_emits_fetchpriority_when_provided
+    output = render_figure("fetchpriority" => "high")
+
+    assert_includes output, 'fetchpriority="high"'
+  end
+
   def test_figure_preserves_responsive_defaults_without_dimensions
     output = render_figure
 
     assert_includes output, 'width="100%"'
     assert_includes output, 'height="auto"'
+    refute_includes output, "fetchpriority="
   end
 
   private

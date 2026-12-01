@@ -40,6 +40,8 @@ profile:
   image_height: 800
 ```
 
+The about page's profile image is loaded eagerly with high fetch priority because it appears above the fold.
+
 For publication previews, add `preview_width` and `preview_height` fields to the BibTeX entry. These work for local and remote image previews:
 
 ```bibtex

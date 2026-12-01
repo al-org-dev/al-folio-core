@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added optional intrinsic width and height forwarding for profile and publication preview images, allowing sites to reserve image space and reduce layout shifts without changing the existing behavior when dimensions are not configured.
+- Added optional intrinsic width and height forwarding for profile and publication preview images, allowing sites to reserve image space and reduce layout shifts without changing the existing behavior when dimensions are not configured. The about page's eager profile image now also supports a high fetch priority.
 
 ## 1.0.16 - 2026-10-10
 
