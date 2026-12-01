@@ -31,11 +31,12 @@ plugins:
 
 ## Reserving space for profile and publication images
 
-The about and profiles layouts accept optional intrinsic image dimensions. Set both dimensions in pixels to reserve the image's aspect ratio before it loads:
+The about and profiles layouts accept optional intrinsic image dimensions and a WebP source. Keep `image` as the fallback; `image_webp` is an optional filename under `assets/img/`. Set both dimensions in pixels to reserve the image's aspect ratio before it loads:
 
 ```yaml
 profile:
-  image: prof_pic.jpg
+  image: prof_pic.png
+  image_webp: prof_pic.webp
   image_width: 800
   image_height: 800
 ```
